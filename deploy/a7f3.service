@@ -1,0 +1,13 @@
+[Unit]
+Description=Servicio a7f3 (puerto 8081)
+After=network.target mysql.service
+
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/ed.env
+ExecStart=/usr/bin/java -XX:+UseSerialGC -Xms48m -Xmx200m -jar /home/ubuntu/a7f3.jar
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

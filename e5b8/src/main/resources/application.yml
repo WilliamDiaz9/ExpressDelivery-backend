@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:clave-de-desarrollo-cambiar-antes-de-publicar-0123456789}
+
+spring:
+  application:
+    name: e5b8
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOriginPatterns: "*"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                maxAge: 3600
+          routes:
+            - id: r-2b7d
+              uri: http://127.0.0.1:8081
+              predicates:
+                - Path=/api/a7f3/**
+            - id: r-9c4a
+              uri: http://127.0.0.1:8082
+              predicates:
+                - Path=/api/c91e/**

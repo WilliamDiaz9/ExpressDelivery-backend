@@ -1,0 +1,13 @@
+[Unit]
+Description=Servicio e5b8 (puerto 8080)
+After=network.target a7f3.service c91e.service
+
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/ed.env
+ExecStart=/usr/bin/java -XX:+UseSerialGC -Xms32m -Xmx160m -jar /home/ubuntu/e5b8.jar
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
